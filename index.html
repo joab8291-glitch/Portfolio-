@@ -272,6 +272,17 @@ footer{background:#070b14;border-color:rgba(255,255,255,.08)}
 @media(max-width:420px){.hero-visual{height:480px;min-height:480px}.architecture-module{width:94px;min-height:66px}.architecture-module b{font-size:.46rem}.architecture-module small{font-size:.36rem}.architecture-stack{width:78%}.architecture-base{left:5%;right:5%}.base-node b{font-size:.4rem}.architecture-hud span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){.architecture-module,.connector:after,.holiday-star,.motion-card *,.ticker-track{animation:none!important;transition:none!important}.ticker-track{transform:none}.motion-card:hover{transform:none}}
 
+
+/* Crisp fallback globe and animated project art panels */
+.stack-globe:before{content:"";position:absolute;width:70%;aspect-ratio:1;border:1px solid rgba(115,207,255,.48);border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(88,203,255,.25),rgba(39,76,177,.08) 42%,transparent 72%);box-shadow:0 0 45px rgba(42,144,255,.2),inset 0 0 32px rgba(90,160,255,.18);pointer-events:none}
+.stack-globe:after{content:"";position:absolute;width:78%;height:36%;border:1px solid rgba(178,128,255,.5);border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 22px rgba(120,95,255,.2);pointer-events:none}
+.project-top{isolation:isolate}
+.project-top:before{z-index:0;animation:project-orb 8s ease-in-out infinite}
+.project-top:after{z-index:0;animation:project-orb 9s ease-in-out -3s infinite}
+.project-icon{box-shadow:0 0 28px rgba(101,217,238,.12);transition:transform .35s,box-shadow .35s}
+.project:hover .project-icon{transform:translateY(-5px) rotate(-5deg);box-shadow:0 0 32px rgba(101,217,238,.32)}
+.project-top:after{border:1px solid rgba(101,217,238,.12)}
+@keyframes project-orb{50%{transform:translate3d(-12px,-10px,0) scale(1.12)}}
 </style>
 </head>
 <body>
@@ -280,7 +291,7 @@ footer{background:#070b14;border-color:rgba(255,255,255,.08)}
   <a class="brand" href="#home">JOAB<span>.</span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <ul class="nav-links" id="navLinks">
-   <li><a href="#about">About</a></li><li><a href="#ecosystem">Tech stack</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Background</a></li><li><a href="#contact">Contact</a></li>
+   <li><a href="#about">About</a></li><li><a href="#ecosystem">Tech stack</a></li><li><a href="#motion-lab">Motion lab</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Background</a></li><li><a href="#contact">Contact</a></li>
    <li><a class="nav-cta" href="#contact">Let's work together</a></li>
   </ul>
  </div>
@@ -468,12 +479,12 @@ if(hero&&visual&&canvas&&!reducedMotion){
   const nodes=[];
   let seed=9137;
   const rand=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
-  for(let i=0;i<118;i++){
+  for(let i=0;i<100;i++){
    const z=rand()*2-1, a=rand()*Math.PI*2, r=Math.sqrt(1-z*z);
    nodes.push({x:r*Math.cos(a),y:r*Math.sin(a),z,phase:rand()*Math.PI*2,size:1+rand()*1.6});
   }
   const resize=()=>{
-   const rect=visual.getBoundingClientRect();
+   const rect=canvas.getBoundingClientRect();
    width=Math.max(1,rect.width);height=Math.max(1,rect.height);
    dpr=Math.min(window.devicePixelRatio||1,1.6);
    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
