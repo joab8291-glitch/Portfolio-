@@ -11,18 +11,18 @@
 <meta property="og:description" content="Selected projects in full-stack development, payments, e-commerce and property technology.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 :root{--bg:#080d19;--panel:#111a2b;--panel2:#172238;--orange:#ff6b00;--teal:#00c8a0;--text:#f6f8fc;--muted:#a6b1c4;--line:rgba(255,255,255,.1);--radius:22px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
 a{color:inherit}
 .wrap{width:min(1160px,90%);margin:auto}
 nav{position:sticky;top:0;z-index:20;background:rgba(8,13,25,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .nav-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{text-decoration:none;font:800 1.1rem Manrope,sans-serif;letter-spacing:-.04em}.brand span{color:var(--orange)}
+.brand{text-decoration:none;font:800 1.1rem Geist,sans-serif;letter-spacing:-.04em}.brand span{color:var(--orange)}
 .nav-links{display:flex;align-items:center;gap:26px;list-style:none}.nav-links a{text-decoration:none;color:var(--muted);font-size:.9rem}.nav-links a:hover{color:var(--teal)}
 .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 20px;background:linear-gradient(120deg,var(--orange),#ff9b42);color:white;text-decoration:none;font-weight:700;box-shadow:0 10px 30px #ff6b002b;transition:transform .2s,opacity .2s}.button:hover,.nav-cta:hover{transform:translateY(-2px);opacity:.95}
 .menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;padding:9px 12px;border-radius:10px;font-size:1.1rem}
@@ -31,7 +31,7 @@ nav{position:sticky;top:0;z-index:20;background:rgba(8,13,25,.88);backdrop-filte
 .hero-content{position:relative;z-index:1;max-width:850px}
 .eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--teal);border:1px solid #00c8a044;border-radius:99px;padding:7px 13px;font-size:.78rem;letter-spacing:.04em;margin-bottom:24px}
 .eyebrow i{font-size:.65rem}
-h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15;letter-spacing:-.035em}
+h1,h2,h3{font-family:Geist,sans-serif;line-height:1.15;letter-spacing:-.035em}
 h1{font-size:clamp(2.8rem,7vw,5.6rem);max-width:900px;font-weight:800}
 h1 em{font-style:normal;color:var(--orange)}
 .hero p{max-width:690px;color:var(--muted);font-size:1.08rem;margin:25px 0 30px}
@@ -283,6 +283,25 @@ footer{background:#070b14;border-color:rgba(255,255,255,.08)}
 .project:hover .project-icon{transform:translateY(-5px) rotate(-5deg);box-shadow:0 0 32px rgba(101,217,238,.32)}
 .project-top:after{border:1px solid rgba(101,217,238,.12)}
 @keyframes project-orb{50%{transform:translate3d(-12px,-10px,0) scale(1.12)}}
+
+/* Optical clarity pass: screen-tuned type, high-DPI vector scene and crisp surfaces */
+:root{--font-display:'Geist',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-optical-sizing:auto}
+h1,h2,h3,h4,.brand{font-family:var(--font-display);font-optical-sizing:auto;text-rendering:geometricPrecision;letter-spacing:-.045em}
+p,li,a,button,input{ text-rendering:optimizeLegibility }
+.hero-visual{contain:layout paint;transform:translateZ(0);backface-visibility:hidden}
+.architecture-module,.stack-top,.stack-slab,.base-node,.motion-card{backface-visibility:hidden;transform-style:preserve-3d}
+.architecture-module b,.stack-slab b,.base-node b,.architecture-hud,.architecture-foot,.motion-index{font-family:var(--font-mono);text-shadow:none;-webkit-font-smoothing:antialiased}
+.stack-top{box-shadow:0 0 48px rgba(32,150,255,.28),inset 0 0 36px rgba(65,154,255,.24),0 2px 0 rgba(208,242,255,.4)}
+.stack-slab{box-shadow:0 22px 44px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.52),inset 0 -2px 12px rgba(62,153,255,.16)}
+.architecture-module{box-shadow:0 18px 42px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 28px rgba(38,115,255,.15)}
+.motion-art{isolation:isolate}
+.motion-card{will-change:transform}
+.project-top{isolation:isolate}
+.project-top:before,.project-top:after{filter:none;opacity:.9}
+@media(min-width:1100px){.hero-visual{height:clamp(620px,58vw,820px)}.architecture-stack{width:min(58%,720px)}.architecture-module{width:210px;min-height:118px}.base-node{min-height:82px}}
+@media(prefers-reduced-motion:reduce){.hero-visual,.motion-card,.architecture-stack{transform:none!important}}
 </style>
 </head>
 <body>
@@ -486,7 +505,7 @@ if(hero&&visual&&canvas&&!reducedMotion){
   const resize=()=>{
    const rect=canvas.getBoundingClientRect();
    width=Math.max(1,rect.width);height=Math.max(1,rect.height);
-   dpr=Math.min(window.devicePixelRatio||1,1.6);
+   dpr=Math.min(window.devicePixelRatio||1,2);
    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
    ctx.setTransform(dpr,0,0,dpr,0,0);
   };
