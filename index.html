@@ -189,6 +189,89 @@ footer{background:#070b14;border-color:rgba(255,255,255,.08)}
 @media(hover:none){.project,.ecosystem-layer{transform:none!important}.project:before{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-visual,.scene-orbit-label{animation:none!important;transition:none!important}.hero-visual{transform:none!important}[data-reveal]{opacity:1!important;transform:none!important;transition:none!important}.ecosystem-rail span{height:100%!important}}
 
+
+/* ── Expanded dimensional architecture + seasonal motion system ── */
+:root{--neon-blue:#39c9ff;--neon-violet:#9667ff;--neon-pink:#e66bff;--winter-gold:#ffd27a}
+.hero{padding:48px 0 78px;min-height:auto}
+.hero-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+.hero-content{max-width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);column-gap:34px;align-items:end}
+.hero .eyebrow{grid-column:1/-1;margin-bottom:16px}
+.hero h1{grid-column:1;max-width:900px;font-size:clamp(3.4rem,7vw,7rem)}
+.hero p{grid-column:2;grid-row:2;align-self:end;margin:0 0 8px;font-size:1rem}
+.hero-actions{grid-column:1;grid-row:3;margin-top:24px}
+.hero-meta{grid-column:2;grid-row:3;margin-top:20px;align-self:center}
+.hero-visual{height:clamp(520px,57vw,760px);min-height:520px;width:100%;margin:12px auto 0;max-width:1400px;overflow:hidden;border:1px solid rgba(101,217,238,.12);border-radius:28px;background:radial-gradient(ellipse at 50% 43%,rgba(44,98,205,.24),transparent 40%),radial-gradient(ellipse at 50% 100%,rgba(122,42,221,.12),transparent 48%),linear-gradient(145deg,#050a18,#071329 52%,#090b20);box-shadow:0 35px 100px rgba(0,0,0,.35),inset 0 0 80px rgba(44,115,255,.06);isolation:isolate}
+.architecture-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(101,217,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(101,217,238,.07) 1px,transparent 1px);background-size:46px 46px;transform:perspective(500px) rotateX(58deg) scale(1.55) translateY(18%);transform-origin:bottom;opacity:.48;mask-image:linear-gradient(to top,#000,transparent 88%)}
+.architecture-hud,.architecture-foot{position:absolute;z-index:8;left:28px;right:28px;display:flex;justify-content:space-between;gap:16px;color:#8ba3c6;font-size:.61rem;letter-spacing:.16em;font-weight:700}
+.architecture-hud{top:24px}.architecture-hud span:first-child{display:flex;align-items:center;gap:9px;color:#b8eaff}.architecture-hud .scene-live{display:inline-block;margin:0}
+.architecture-foot{bottom:20px;color:#7287aa;font-size:.55rem}
+.architecture-stack{position:absolute;z-index:3;width:min(55%,650px);height:73%;left:50%;top:48%;transform:translate(-50%,-50%);transform-style:preserve-3d;transition:transform .18s ease-out}
+.stack-top{position:absolute;left:16%;top:0;width:68%;height:39%;border:1px solid rgba(88,207,255,.9);border-radius:25px;background:linear-gradient(145deg,rgba(13,39,89,.96),rgba(8,13,38,.98));box-shadow:0 0 35px rgba(32,150,255,.35),inset 0 0 30px rgba(65,154,255,.2);transform:perspective(900px) rotateX(4deg);z-index:5}
+.stack-top:before{content:"";position:absolute;inset:13px;border:1px solid rgba(133,181,255,.22);border-radius:18px;pointer-events:none}
+.stack-globe{position:absolute;inset:8% 10%;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#heroScene{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 0 22px rgba(65,160,255,.35))}
+.stack-globe span{position:absolute;bottom:2%;font-size:.56rem;letter-spacing:.22em;color:#c2e8ff;text-shadow:0 0 15px #2d9fff}
+.stack-slab{position:absolute;left:4%;width:92%;height:20%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border-radius:18px;transform:perspective(900px) rotateX(52deg);transform-origin:center top;box-shadow:0 22px 45px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);border:1px solid rgba(100,190,255,.7);text-align:center}
+.stack-slab b{font:700 clamp(.72rem,1.2vw,1rem) 'Space Grotesk';letter-spacing:.16em;color:#f5f8ff;text-shadow:0 2px 12px #000}
+.stack-slab small{font-size:.5rem;letter-spacing:.18em;color:#9eb8e7}
+.slab-app{top:34%;z-index:4;background:linear-gradient(120deg,#103a80,#102c67 50%,#29206c);box-shadow:0 22px 40px rgba(0,92,255,.25),inset 0 0 24px rgba(79,174,255,.25)}
+.slab-logic{top:50%;z-index:3;background:linear-gradient(120deg,#132c73,#27175e 60%,#4c1a8a);border-color:rgba(150,103,255,.8);box-shadow:0 22px 40px rgba(110,40,220,.24),inset 0 0 24px rgba(160,90,255,.2)}
+.slab-data{top:66%;z-index:2;background:linear-gradient(120deg,#0b2b5b,#151b53 60%,#32134f);border-color:rgba(72,161,255,.8);box-shadow:0 22px 40px rgba(44,98,255,.2),inset 0 0 24px rgba(80,140,255,.2)}
+.architecture-module{position:absolute;z-index:6;width:190px;min-height:105px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:16px;border:1px solid rgba(83,178,255,.55);border-radius:14px;background:linear-gradient(145deg,rgba(11,29,67,.94),rgba(7,13,34,.96));box-shadow:0 15px 38px rgba(0,0,0,.35),inset 0 0 28px rgba(38,115,255,.12);color:#e8f4ff;animation:module-hover 6s ease-in-out infinite}
+.architecture-module i{font-size:1.35rem;color:var(--neon-blue);text-shadow:0 0 18px currentColor}
+.architecture-module b{font-size:.72rem;letter-spacing:.1em}.architecture-module small{font-size:.53rem;letter-spacing:.12em;color:#819dc5}
+.module-api{left:5%;top:21%;transform:rotate(-5deg)}.module-auth{left:7%;top:57%;animation-delay:-2s}.module-micro{right:5%;top:17%;border-color:rgba(151,103,255,.65);animation-delay:-1s}.module-micro i{color:#b18bff}.module-queue{right:5%;top:58%;border-color:rgba(255,135,90,.5);animation-delay:-3s}.module-queue i{color:#ffad7a}
+.architecture-connectors{position:absolute;inset:0;z-index:1;pointer-events:none}
+.connector{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#38cfff,#9c73ff,transparent);filter:drop-shadow(0 0 6px #2abfff);transform-origin:left;opacity:.8}
+.connector:after{content:"";position:absolute;right:0;top:-3px;width:8px;height:8px;border-radius:50%;background:#b5f6ff;box-shadow:0 0 14px #4bdcff;animation:packet-travel 2.8s linear infinite}
+.connector-a{width:25%;left:18%;top:34%;transform:rotate(12deg)}.connector-b{width:25%;left:58%;top:31%;transform:rotate(-12deg)}.connector-c{width:24%;left:19%;top:70%;transform:rotate(-10deg)}.connector-d{width:24%;left:58%;top:70%;transform:rotate(10deg)}
+.architecture-base{position:absolute;z-index:7;left:21%;right:21%;bottom:7%;display:flex;justify-content:space-between;gap:12px}
+.base-node{width:30%;min-height:72px;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border:1px solid rgba(101,217,238,.25);border-radius:12px;background:rgba(6,17,40,.78);box-shadow:0 8px 28px rgba(0,0,0,.25);color:#b7d8f6}
+.base-node i{font-size:1.2rem;color:#5edaff;text-shadow:0 0 14px currentColor}.base-node b{font-size:.6rem;letter-spacing:.1em}
+@keyframes module-hover{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes packet-travel{0%{transform:translateX(-24px);opacity:0}25%,75%{opacity:1}100%{transform:translateX(0);opacity:0}}
+.holiday-ribbon{min-height:54px;display:flex;align-items:center;justify-content:center;gap:15px;padding:10px 20px;background:linear-gradient(90deg,#102b26,#163c32 50%,#102b26);border-bottom:1px solid rgba(255,210,122,.25);color:#e8f6e9;font-size:.68rem;letter-spacing:.12em;text-align:center}
+.holiday-ribbon[hidden]{display:none}.holiday-ribbon strong{font-size:.78rem;letter-spacing:0;font-weight:600;color:#ffe2a5}.holiday-star{color:#ffd27a;font-size:1.1rem;animation:star-glow 2.4s ease-in-out infinite}
+@keyframes star-glow{50%{text-shadow:0 0 18px #ffd27a;transform:scale(1.2)}}
+.motion-lab{position:relative;overflow:hidden;background:linear-gradient(155deg,#080f20,#0c1630 55%,#080d19);border-block:1px solid rgba(101,217,238,.08)}
+.motion-lab:before{content:"";position:absolute;width:650px;height:650px;left:-320px;top:8%;border-radius:50%;border:1px solid rgba(137,119,255,.13);box-shadow:0 0 0 35px rgba(137,119,255,.025),0 0 0 75px rgba(137,119,255,.018);pointer-events:none}
+.motion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.motion-card{min-height:310px;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:linear-gradient(145deg,rgba(19,34,59,.9),rgba(8,15,29,.95));transition:transform .35s,border-color .35s,box-shadow .35s}
+.motion-card:hover{transform:translateY(-7px);border-color:rgba(101,217,238,.4);box-shadow:0 22px 55px rgba(0,0,0,.25)}
+.motion-art{height:175px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(67,111,255,.16),transparent 60%);border-bottom:1px solid rgba(255,255,255,.06)}
+.motion-card>div:last-child{padding:18px 20px 22px}.motion-index{font-size:.58rem;letter-spacing:.17em;color:#75d9f1}.motion-card h3{font-size:1.08rem;margin:7px 0}.motion-card p{font-size:.82rem;color:var(--muted);line-height:1.7}
+.ai-orbit{position:absolute;width:130px;height:130px;border:1px solid rgba(101,217,238,.5);border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 22px rgba(101,217,238,.15)}
+.orbit-one{animation:orbit-spin 7s linear infinite}.orbit-two{width:105px;height:105px;border-color:rgba(230,107,255,.65);transform:rotateY(65deg);animation:orbit-spin 5s linear infinite reverse}
+.ai-core{width:64px;height:64px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#1a5d9a,#632eaa);border:1px solid #83dfff;color:#fff;font:800 1.2rem Manrope;box-shadow:0 0 35px #397cff88;animation:core-pulse 3s ease-in-out infinite}
+.ai-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#d9faff;box-shadow:0 0 15px #55dfff}.spark-one{left:34%;top:28%}.spark-two{right:33%;bottom:25%;background:#e6aaff}
+@keyframes orbit-spin{to{rotate:360deg}}@keyframes core-pulse{50%{box-shadow:0 0 55px #397cffcc;transform:scale(1.07)}}
+.api-node{position:absolute;z-index:2;width:48px;height:48px;display:grid;place-items:center;border:1px solid #65d9ee;border-radius:12px;background:#102b50;color:#dffaff;font-size:.7rem;font-weight:800;box-shadow:0 0 22px #239bff55;animation:node-float 3.5s ease-in-out infinite}
+.node-one{left:18%;top:36%}.node-two{left:46%;top:18%;animation-delay:-1s}.node-three{right:16%;top:39%;animation-delay:-2s}
+.api-path{position:absolute;width:65%;height:70px;border-block:1px dashed rgba(101,217,238,.7);border-radius:50%;transform:rotate(-12deg);filter:drop-shadow(0 0 5px #65d9ee)}
+@keyframes node-float{50%{translate:0 -12px}}
+.cloud-shape{font-size:4.2rem;color:#6bdcff;text-shadow:0 0 35px #358fff;animation:cloud-drift 4s ease-in-out infinite}
+@keyframes cloud-drift{50%{transform:translateY(-9px) scale(1.04)}}
+.cloud-packet{position:absolute;width:8px;height:8px;border-radius:50%;background:#b7f5ff;box-shadow:0 0 14px #4bcfff;animation:cloud-flight 3s linear infinite}
+.packet-one{left:20%;top:30%}.packet-two{left:70%;top:26%;animation-delay:-1s}.packet-three{left:58%;top:76%;animation-delay:-2s}
+@keyframes cloud-flight{0%{transform:translate(0,0);opacity:0}30%,75%{opacity:1}100%{transform:translate(32px,35px);opacity:0}}
+.security-shield{width:82px;height:96px;display:grid;place-items:center;clip-path:polygon(50% 0,94% 18%,86% 70%,50% 100%,14% 70%,6% 18%);background:linear-gradient(145deg,#174d91,#37217a);color:#b8efff;font-size:2rem;filter:drop-shadow(0 0 20px #397cff);animation:shield-beat 3s ease-in-out infinite}
+.security-ring{position:absolute;width:140px;height:100px;border:1px solid rgba(101,217,238,.5);border-radius:50%;transform:rotateX(68deg);animation:orbit-spin 9s linear infinite}
+@keyframes shield-beat{50%{filter:drop-shadow(0 0 34px #7a6cff);transform:scale(1.06)}}
+.data-cylinder{width:65px;height:72px;position:relative;border-radius:50%/15%;background:linear-gradient(90deg,#0d3b75,#1e72b5 48%,#0a2752);border:1px solid #55d5ff;box-shadow:0 0 28px #267dff88}
+.data-cylinder span{position:absolute;left:-1px;right:-1px;height:22px;border:1px solid #66dfff;border-radius:50%;box-shadow:0 0 12px #40caff}.data-cylinder span:nth-child(1){top:0}.data-cylinder span:nth-child(2){top:24px}.data-cylinder span:nth-child(3){top:48px}
+.data-pulse{position:absolute;width:125px;height:125px;border:1px solid rgba(101,217,238,.5);border-radius:50%;animation:data-pulse 2.6s ease-out infinite}
+@keyframes data-pulse{0%{transform:scale(.35);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+.devops-loop{width:92px;height:92px;display:grid;place-items:center;border:1px dashed rgba(101,217,238,.6);border-radius:50%;color:#8b8aff;font-size:3rem;animation:orbit-spin 10s linear infinite;filter:drop-shadow(0 0 15px #6a7cff)}
+.devops-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#bffaff;box-shadow:0 0 20px #53dfff;transform:translate(38px,-34px)}
+.tech-ticker{overflow:hidden;margin-top:34px;border-block:1px solid rgba(101,217,238,.13);padding:17px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:flex;align-items:center;gap:28px;width:max-content;white-space:nowrap;animation:ticker-run 38s linear infinite;color:#a9bedc;font-size:.68rem;font-weight:700;letter-spacing:.16em}
+.ticker-track i{font-style:normal;color:#70dfff;font-size:1rem}
+@keyframes ticker-run{to{transform:translateX(-50%)}}
+@media(max-width:950px){.hero-content{grid-template-columns:1fr}.hero h1,.hero p,.hero-actions,.hero-meta{grid-column:1;grid-row:auto}.hero p{margin:18px 0 0;max-width:720px}.hero-meta{margin-top:16px}.hero-visual{height:610px}.architecture-module{width:150px;min-height:88px}.architecture-stack{width:62%}.motion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero{padding:40px 0 54px}.hero h1{font-size:clamp(2.9rem,12vw,5rem)}.hero-visual{height:550px;min-height:550px;border-radius:18px}.architecture-hud,.architecture-foot{left:12px;right:12px;font-size:.48rem;letter-spacing:.08em}.architecture-module{width:112px;min-height:72px;padding:9px;border-radius:10px}.architecture-module i{font-size:1rem}.architecture-module b{font-size:.53rem}.architecture-module small{font-size:.42rem}.module-api{left:2%;top:23%}.module-auth{left:2%;top:61%}.module-micro{right:2%;top:20%}.module-queue{right:2%;top:60%}.architecture-stack{width:76%;height:66%;top:48%}.stack-top{left:18%;width:64%;height:35%}.stack-slab{height:18%;left:0;width:100%}.slab-app{top:31%}.slab-logic{top:46%}.slab-data{top:61%}.architecture-base{left:7%;right:7%;bottom:7%;gap:6px}.base-node{min-height:58px;gap:5px;padding:7px;flex-direction:column}.base-node i{font-size:.95rem}.base-node b{font-size:.46rem}.stack-slab small{font-size:.38rem}.stack-slab b{font-size:.57rem}.architecture-connectors{opacity:.5}.motion-grid{grid-template-columns:1fr}.motion-card{min-height:280px}.holiday-ribbon{gap:8px;flex-wrap:wrap;font-size:.56rem}.holiday-ribbon strong{width:100%;font-size:.72rem}.architecture-foot span:nth-child(2){display:none}}
+@media(max-width:420px){.hero-visual{height:480px;min-height:480px}.architecture-module{width:94px;min-height:66px}.architecture-module b{font-size:.46rem}.architecture-module small{font-size:.36rem}.architecture-stack{width:78%}.architecture-base{left:5%;right:5%}.base-node b{font-size:.4rem}.architecture-hud span:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){.architecture-module,.connector:after,.holiday-star,.motion-card *,.ticker-track{animation:none!important;transition:none!important}.ticker-track{transform:none}.motion-card:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -197,11 +280,15 @@ footer{background:#070b14;border-color:rgba(255,255,255,.08)}
   <a class="brand" href="#home">JOAB<span>.</span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <ul class="nav-links" id="navLinks">
-   <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Background</a></li><li><a href="#contact">Contact</a></li>
+   <li><a href="#about">About</a></li><li><a href="#ecosystem">Tech stack</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Background</a></li><li><a href="#contact">Contact</a></li>
    <li><a class="nav-cta" href="#contact">Let's work together</a></li>
   </ul>
  </div>
 </nav>
+
+<div class="holiday-ribbon" id="holidayRibbon" aria-label="Seasonal Christmas greeting" hidden>
+ <span class="holiday-star">✦</span><span>SEASON’S GREETINGS</span><strong>Wishing you a bright season of ideas, innovation & new beginnings.</strong><span class="holiday-star">✦</span>
+</div>
 <main>
 <section class="hero" id="home">
  <div class="hero-grid" aria-hidden="true"></div>
@@ -213,14 +300,30 @@ footer{background:#070b14;border-color:rgba(255,255,255,.08)}
    <div class="hero-actions"><a class="button" href="#projects"><i class="fa-solid fa-arrow-down"></i> Explore selected work</a><a class="button secondary" href="https://github.com/joab8291-glitch" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub profile</a></div>
    <div class="hero-meta"><span><i class="fa-solid fa-code"></i> Node.js · TypeScript · React</span><span><i class="fa-solid fa-money-bill-transfer"></i> M-Pesa / Daraja APIs</span><span><i class="fa-solid fa-location-dot"></i> Kenya · Remote-ready</span></div>
   </div>
-  <div class="hero-visual" id="heroVisual">
-   <canvas id="heroScene" aria-hidden="true"></canvas>
-   <div class="scene-caption scene-caption-top"><span class="scene-live"></span> SYSTEMS IN MOTION <span>01 / 05</span></div>
-   <div class="scene-orbit-label orbit-label-a">API <i></i></div>
-   <div class="scene-orbit-label orbit-label-b">DATA <i></i></div>
-   <div class="scene-orbit-label orbit-label-c">PAYMENTS <i></i></div>
-   <div class="scene-center-label"><span>BUILD</span><strong>∞</strong><span>CONNECT</span></div>
-   <div class="scene-caption scene-caption-bottom">MOVE YOUR CURSOR · SCROLL TO EXPLORE</div>
+  <div class="hero-visual" id="heroVisual" aria-label="Interactive 3D software architecture illustration">
+   <div class="architecture-hud"><span><i class="scene-live"></i> LIVE SYSTEM ARCHITECTURE</span><span>POINTER + SCROLL INTERACTION</span><span>01 / 06</span></div>
+   <div class="architecture-grid" aria-hidden="true"></div>
+   <div class="architecture-connectors" aria-hidden="true">
+    <span class="connector connector-a"></span><span class="connector connector-b"></span><span class="connector connector-c"></span><span class="connector connector-d"></span>
+   </div>
+   <div class="architecture-module module-api"><i class="fa-solid fa-code"></i><b>API GATEWAY</b><small>ROUTING · REST</small></div>
+   <div class="architecture-module module-auth"><i class="fa-solid fa-shield-halved"></i><b>AUTH SERVICE</b><small>IDENTITY · ACCESS</small></div>
+   <div class="architecture-module module-micro"><i class="fa-solid fa-cubes"></i><b>MICROSERVICES</b><small>MODULAR SYSTEMS</small></div>
+   <div class="architecture-module module-queue"><i class="fa-solid fa-layer-group"></i><b>MESSAGE QUEUE</b><small>EVENT STREAMS</small></div>
+   <div class="architecture-stack">
+    <div class="stack-top">
+     <div class="stack-globe"><canvas id="heroScene" aria-hidden="true"></canvas><span>CONNECTED INTELLIGENCE</span></div>
+    </div>
+    <div class="stack-slab slab-app"><b>APPLICATION LAYER</b><small>PRODUCT EXPERIENCE · APIs</small></div>
+    <div class="stack-slab slab-logic"><b>BUSINESS LOGIC LAYER</b><small>WORKFLOWS · AUTOMATION</small></div>
+    <div class="stack-slab slab-data"><b>DATA & INTEGRATION LAYER</b><small>POSTGRESQL · M-PESA · WEBHOOKS</small></div>
+   </div>
+   <div class="architecture-base">
+    <div class="base-node"><i class="fa-solid fa-database"></i><b>SQL DATABASE</b></div>
+    <div class="base-node"><i class="fa-solid fa-cloud"></i><b>CLOUD INFRA</b></div>
+    <div class="base-node"><i class="fa-solid fa-bolt"></i><b>PAYMENT RAILS</b></div>
+   </div>
+   <div class="architecture-foot"><span>DESIGN THE SYSTEM</span><span>CONNECT THE LAYERS</span><span>SHIP WITH CONFIDENCE</span></div>
   </div>
  </div>
  <div class="hero-scroll-cue" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
@@ -252,6 +355,21 @@ footer{background:#070b14;border-color:rgba(255,255,255,.08)}
    </div>
    <div class="ecosystem-side-note"><span>FULL-STACK THINKING</span><strong>01 — 05</strong><p>Each layer is designed to work with the others, not as a disconnected feature.</p></div>
   </div>
+ </div>
+</section>
+
+<section class="motion-lab" id="motion-lab">
+ <div class="wrap">
+  <div class="section-head"><span class="kicker">Digital frontiers</span><h2>Technology, brought to life.</h2><p>Explore the moving parts behind modern digital products—from intelligent interfaces and connected services to secure infrastructure and real-time data.</p></div>
+  <div class="motion-grid">
+   <article class="motion-card motion-ai"><div class="motion-art"><div class="ai-orbit orbit-one"></div><div class="ai-orbit orbit-two"></div><div class="ai-core">AI</div><span class="ai-spark spark-one"></span><span class="ai-spark spark-two"></span></div><div><span class="motion-index">01 / INTELLIGENCE</span><h3>AI & intelligent workflows</h3><p>Assistive interfaces, automation and systems that turn information into useful action.</p></div></article>
+   <article class="motion-card motion-api"><div class="motion-art"><div class="api-node node-one">API</div><div class="api-node node-two">APP</div><div class="api-node node-three">DB</div><div class="api-path"></div></div><div><span class="motion-index">02 / CONNECTIVITY</span><h3>APIs & event-driven systems</h3><p>Services exchanging data through clear contracts, webhooks and reliable event flows.</p></div></article>
+   <article class="motion-card motion-cloud"><div class="motion-art"><div class="cloud-shape"><i class="fa-solid fa-cloud"></i></div><span class="cloud-packet packet-one"></span><span class="cloud-packet packet-two"></span><span class="cloud-packet packet-three"></span></div><div><span class="motion-index">03 / INFRASTRUCTURE</span><h3>Cloud & edge infrastructure</h3><p>Deployments, scalable services and the foundations that keep products available.</p></div></article>
+   <article class="motion-card motion-security"><div class="motion-art"><div class="security-shield"><i class="fa-solid fa-shield-halved"></i></div><span class="security-ring"></span></div><div><span class="motion-index">04 / TRUST</span><h3>Cybersecurity & identity</h3><p>Authentication, authorization and layered safeguards built into the product lifecycle.</p></div></article>
+   <article class="motion-card motion-data"><div class="motion-art"><div class="data-cylinder"><span></span><span></span><span></span></div><i class="data-pulse"></i></div><div><span class="motion-index">05 / DATA</span><h3>Data platforms & real-time signals</h3><p>Structured records, analytics-ready data and responsive event-driven updates.</p></div></article>
+   <article class="motion-card motion-devops"><div class="motion-art"><div class="devops-loop"><i class="fa-solid fa-rotate"></i></div><span class="devops-dot"></span></div><div><span class="motion-index">06 / DELIVERY</span><h3>DevOps & continuous delivery</h3><p>Version control, automated checks, deployment pipelines and observability.</p></div></article>
+  </div>
+  <div class="tech-ticker" aria-label="Technology themes"><div class="ticker-track"><span>GENERATIVE AI</span><i>✳</i><span>API-FIRST SYSTEMS</span><i>✳</i><span>CLOUD-NATIVE</span><i>✳</i><span>ZERO-TRUST SECURITY</span><i>✳</i><span>REAL-TIME DATA</span><i>✳</i><span>EVENT-DRIVEN ARCHITECTURE</span><i>✳</i><span>GENERATIVE AI</span><i>✳</i><span>API-FIRST SYSTEMS</span><i>✳</i><span>CLOUD-NATIVE</span><i>✳</i><span>ZERO-TRUST SECURITY</span><i>✳</i><span>REAL-TIME DATA</span><i>✳</i><span>EVENT-DRIVEN ARCHITECTURE</span><i>✳</i></div></div>
  </div>
 </section>
 <section id="projects">
@@ -350,7 +468,7 @@ if(hero&&visual&&canvas&&!reducedMotion){
   const nodes=[];
   let seed=9137;
   const rand=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
-  for(let i=0;i<94;i++){
+  for(let i=0;i<118;i++){
    const z=rand()*2-1, a=rand()*Math.PI*2, r=Math.sqrt(1-z*z);
    nodes.push({x:r*Math.cos(a),y:r*Math.sin(a),z,phase:rand()*Math.PI*2,size:1+rand()*1.6});
   }
@@ -372,7 +490,7 @@ if(hero&&visual&&canvas&&!reducedMotion){
    raf=0;if(!active)return;
    const t=time*.00022;
    const rotY=t+px*.8+scrollMix*.9,rotX=py*.42+Math.sin(t*.6)*.12-scrollMix*.35;
-   const scale=Math.min(width,height)*.37*(1-scrollMix*.12);
+   const scale=Math.min(width,height)*.43*(1-scrollMix*.12);
    ctx.clearRect(0,0,width,height);
    const pts=nodes.map(n=>({...project(n,rotY,rotX,scale),size:n.size,phase:n.phase}));
    // orbital rings
@@ -436,6 +554,22 @@ if(hero&&visual&&canvas&&!reducedMotion){
   resize();onScroll();schedule();
  }
 }
+
+/* Seasonal overlay: enabled for the Christmas/New Year window only. */
+const holidayRibbon=document.getElementById('holidayRibbon');
+const now=new Date();
+const holidayActive=(now.getMonth()===11)||(now.getMonth()===0&&now.getDate()<=7);
+if(holidayRibbon&&holidayActive){
+ holidayRibbon.hidden=false;
+ if(!reducedMotion){
+  const flakes=document.createElement('div');flakes.className='season-snow';flakes.setAttribute('aria-hidden','true');
+  flakes.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:19;overflow:hidden;opacity:.5';
+  for(let i=0;i<34;i++){const f=document.createElement('i');f.textContent='·';f.style.cssText='position:absolute;top:-5%;left:'+((i*37)%100)+'%;color:#d8f4ff;font-style:normal;font-size:'+(8+(i%4)*4)+'px;filter:drop-shadow(0 0 5px #9ddfff);animation:snow-fall '+(9+(i%8)*1.7)+'s linear '+(-i*.8)+'s infinite';flakes.appendChild(f);}
+  document.body.appendChild(flakes);
+  const snowStyle=document.createElement('style');snowStyle.textContent='@keyframes snow-fall{to{transform:translate3d(24px,110vh,0) rotate(180deg)}}';document.head.appendChild(snowStyle);
+ }
+}
+
 // Scroll choreography: reveal content progressively, and let the ecosystem rail fill as its layers enter.
 if(!reducedMotion&&'IntersectionObserver'in window){
  const revealTargets=document.querySelectorAll('.section-head,.about-copy,.highlight-box,.ecosystem-layer,.project,.experience-card,.contact-card');
